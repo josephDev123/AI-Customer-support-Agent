@@ -5,7 +5,6 @@ import {
   MemorySaver,
   StateGraph,
   NodeError,
-  Command,
 } from '@langchain/langgraph';
 import { analyzeSupportRequest } from './nodes/analyzeSupportRequest.js';
 import { SupportState } from './state.js';

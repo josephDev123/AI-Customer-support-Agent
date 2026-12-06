@@ -1,0 +1,59 @@
+model Transaction {
+  id                Int            @id @default(autoincrement()) 
+  customerId        Int              
+  orderId           Int?           
+
+  reference         String            @unique @db.VarChar(100)
+  providerReference String?           @db.VarChar(150)
+
+  type              TransactionType
+  status            TransactionStatus @default(PENDING)
+
+  amount            Decimal           @db.Decimal(18, 2)
+  currency          String            @default("NGN") @db.VarChar(3)
+
+  paymentMethod     PaymentMethod?
+  description       String?           @db.Text
+  failureReason     String?           @db.Text
+  metadata          Json?
+
+  completedAt       DateTime?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  customer          User              @relation(fields: [customerId], references: [id])
+  order             Order?            @relation(fields: [orderId], references: [id])
+
+  @@index([customerId, createdAt])
+  @@index([orderId])
+  @@index([status])
+}
+
+
+enum TransactionType {
+  PAYMENT
+  REFUND
+  REVERSAL
+  FEE
+  OTHER
+}
+
+enum TransactionStatus {
+  PENDING
+  PROCESSING
+  SUCCESSFUL
+  FAILED
+  CANCELLED
+  REVERSED
+}
+
+enum PaymentMethod {
+  CARD
+  BANK_TRANSFER
+  BANK_ACCOUNT
+  WALLET
+  CASH
+  USSD
+  OTHER
+}
+

@@ -1,4 +1,4 @@
-import { MessagesValue, StateSchema } from '@langchain/langgraph';
+import { StateSchema } from '@langchain/langgraph';
 import { z } from 'zod';
 
 export const SupportIntents = [
@@ -53,6 +53,12 @@ export const ConfigSchema = z.object({
 });
 
 export type IConfigSchema = z.infer<typeof ConfigSchema>;
+
+export const RuntimeSchema = z.object({
+  thread_id: z.uuid(),
+});
+
+export type IRuntimeSchema = z.infer<typeof RuntimeSchema>;
 
 // josephuzuegbu55@gmail.com
 // The product i bought is not working

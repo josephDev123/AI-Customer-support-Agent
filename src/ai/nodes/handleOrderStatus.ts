@@ -1,12 +1,12 @@
 import { Command, GraphNode } from '@langchain/langgraph';
 import { SupportStateType } from '../state.js';
 import { getSupportModel } from '../model.js';
-import { HumanMessage, SystemMessage } from 'langchain';
+import { HumanMessage, Runtime, SystemMessage } from 'langchain';
 
-export const handleOrderStatus: GraphNode<SupportStateType> = async (
-  state,
-  _config,
-) => {
+export const handleOrderStatus: GraphNode<
+  SupportStateType,
+  Runtime<any>
+> = async (state, config) => {
   const llm = await getSupportModel();
 
   const response = await llm.invoke([

@@ -7,7 +7,10 @@
   "env": ".env",
   "http": {
     "cors": {
-      "allow_origins": ["https://josephdev.com.ng", "http://localhost:5173"],
+      "allow_origins": [
+        "http://customer-support-agent.josephdev.com.ng",
+        "http://localhost:5173"
+      ],
       "allow_methods": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
       "allow_headers": [
         "Authorization",

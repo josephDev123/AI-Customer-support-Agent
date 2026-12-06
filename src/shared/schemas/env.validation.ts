@@ -8,7 +8,7 @@ const Env_schema = z.object({
   PINECONE_API_KEY: z.string(),
   PINECONE_HOST: z.string(),
   DATABASE_URL: z.url(),
-  LANGGRAPH_API_URL: z.url(),
+  // LANGGRAPH_API_URL: z.url(),
   HUMAN_ESCALATION_SERVICE_URL: z.url().optional(),
 });
 
