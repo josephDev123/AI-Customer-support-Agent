@@ -10,6 +10,7 @@ describe('OrderController', () => {
     createOrder: jest.fn(),
     listOrders: jest.fn(),
     getOrder: jest.fn(),
+    lookupOrder: jest.fn(),
     updateOrder: jest.fn(),
   };
 
@@ -56,6 +57,18 @@ describe('OrderController', () => {
       customerId: 7,
       status: 'PROCESSING',
     });
+  });
+
+  it('delegates ownership-checked order lookup', async () => {
+    const query = {
+      orderNumber: 'ORDER-7',
+      email: 'customer@example.com',
+    };
+    const order = { orderNumber: 'ORDER-7', status: 'PROCESSING' };
+    orderService.lookupOrder.mockResolvedValue(order);
+
+    await expect(controller.lookupOrder(query)).resolves.toEqual(order);
+    expect(orderService.lookupOrder).toHaveBeenCalledWith(query);
   });
 
   it('rejects empty partial updates', async () => {

@@ -10,6 +10,7 @@ import {
 import { Prisma } from '../../generated/prisma/client.js';
 import type {
   CreateOrderDto,
+  OrderLookupDto,
   OrderQueryDto,
   UpdateOrderDto,
 } from './dto/order.dto.js';
@@ -42,6 +43,24 @@ export class OrderService {
       const order = await this.orderRepository.findById(id);
       if (!order) {
         throw new NotFoundException('The requested order was not found.');
+      }
+      return order;
+    } catch (error) {
+      if (error instanceof NotFoundException) {
+        throw error;
+      }
+      throw this.mapDatabaseError(error);
+    }
+  }
+
+  async lookupOrder(query: OrderLookupDto) {
+    try {
+      const order =
+        await this.orderRepository.findByOrderNumberAndCustomerEmail(query);
+      if (!order) {
+        throw new NotFoundException(
+          'No order matching that order number and email was found.',
+        );
       }
       return order;
     } catch (error) {

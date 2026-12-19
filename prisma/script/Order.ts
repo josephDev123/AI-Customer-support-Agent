@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { PasswordHasher } from '@nestjs/authentication';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../../src/generated/prisma/client.js';
 
@@ -42,20 +43,23 @@ async function main() {
 
   try {
     await prisma.$connect();
+    const seedPassword = await new PasswordHasher().hash('seed-password');
 
-    const orders = await prisma.$transaction(async (transaction) => {
-      const customer = await transaction.user.upsert({
-        where: { email: 'orders.seed@example.com' },
-        update: {},
-        create: {
-          email: 'orders.seed@example.com',
-          name: 'Demo Orders Customer',
-        },
-      });
+    const seededOrderCount = await prisma.$transaction(
+      async (transaction) => {
+        const customer = await transaction.user.upsert({
+          where: { email: 'orders.seed@example.com' },
+          update: {},
+          create: {
+            email: 'orders.seed@example.com',
+            firstName: 'Demo',
+            lastName: 'Orders Customer',
+            password: seedPassword,
+          },
+        });
 
-      return Promise.all(
-        orderSeeds.map(({ orderNumber, description, amount }) =>
-          transaction.order.upsert({
+        for (const { orderNumber, description, amount } of orderSeeds) {
+          await transaction.order.upsert({
             where: { orderNumber },
             update: {
               customerId: customer.id,
@@ -70,12 +74,18 @@ async function main() {
               subtotal: amount,
               totalAmount: amount,
             },
-          }),
-        ),
-      );
-    });
+          });
+        }
 
-    console.info(`Seeded ${orders.length} demo orders.`);
+        return orderSeeds.length;
+      },
+      {
+        maxWait: 10_000,
+        timeout: 30_000,
+      },
+    );
+
+    console.info(`Seeded ${seededOrderCount} demo orders.`);
   } finally {
     await prisma.$disconnect();
   }

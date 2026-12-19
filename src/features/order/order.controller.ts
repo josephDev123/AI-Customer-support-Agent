@@ -11,12 +11,15 @@ import {
 import {
   type CreateOrderDto,
   CreateOrderSchema,
+  type OrderLookupDto,
+  OrderLookupSchema,
   OrderQuerySchema,
+  type OrderQueryDto,
   type UpdateOrderDto,
   UpdateOrderSchema,
 } from './dto/order.dto.js';
 import { OrderService } from './order.service.js';
-import { ZodValidationPipe } from 'src/shared/validation/zodValidation.js';
+import { ZodValidationPipe } from '../../shared/validation/zodValidation.js';
 
 @Controller('orders')
 export class OrderController {
@@ -31,7 +34,7 @@ export class OrderController {
 
   @Get()
   async listOrders(
-    @Query(new ZodValidationPipe(OrderQuerySchema)) query: UpdateOrderDto,
+    @Query(new ZodValidationPipe(OrderQuerySchema)) query: OrderQueryDto,
   ) {
     // const parsed = OrderQuerySchema.safeParse(query);
     // if (!parsed.success) {
@@ -39,6 +42,13 @@ export class OrderController {
     // }
 
     return this.orderService.listOrders(query);
+  }
+
+  @Post('lookup')
+  async lookupOrder(
+    @Body(new ZodValidationPipe(OrderLookupSchema)) query: OrderLookupDto,
+  ) {
+    return this.orderService.lookupOrder(query);
   }
 
   @Get(':id')

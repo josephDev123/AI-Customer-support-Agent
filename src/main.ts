@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module.js';
+import { AppModule, ObserveInstrument } from './app.module.js';
 import { ConsoleLogger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
@@ -8,6 +8,7 @@ async function bootstrap() {
     logger: new ConsoleLogger({
       // json: true
     }),
+    instrument: ObserveInstrument,
   });
   app.enableCors();
   const configService = app.get(ConfigService);

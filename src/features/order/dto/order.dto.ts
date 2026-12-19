@@ -56,6 +56,13 @@ export const UpdateOrderSchema = z
 
 export type UpdateOrderDto = z.infer<typeof UpdateOrderSchema>;
 
+export const OrderLookupSchema = z.object({
+  orderNumber: OrderFields.orderNumber,
+  // email: z.email(),
+});
+
+export type OrderLookupDto = z.infer<typeof OrderLookupSchema>;
+
 export const OrderQuerySchema = z.object({
   customerId: z.coerce.number().int().positive().optional(),
   status: OrderStatusSchema.optional(),

@@ -4,23 +4,5 @@
   "graphs": {
     "agent": "./src/ai/graph.ts:supportGraph"
   },
-  "env": ".env",
-  "http": {
-    "cors": {
-      "allow_origins": [
-        "https://customer-support-agent.josephdev.com.ng",
-        "http://localhost:5173"
-      ],
-      "allow_methods": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-      "allow_headers": [
-        "Authorization",
-        "Content-Type",
-        "X-Api-Key",
-        "Last-Event-ID"
-      ],
-      "allow_credentials": false,
-      "expose_headers": ["Content-Location", "X-Pagination-Total"],
-      "max_age": 600
-    }
-  }
+  "env": ".env"
 }

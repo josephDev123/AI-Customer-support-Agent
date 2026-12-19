@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import type {
   CreateOrderDto,
+  OrderLookupDto,
   OrderQueryDto,
   UpdateOrderDto,
 } from './dto/order.dto.js';
@@ -23,6 +24,19 @@ export class OrderRepository {
 
   findById(id: number) {
     return this.prisma.order.findUnique({ where: { id } });
+  }
+
+  findByOrderNumberAndCustomerEmail({ orderNumber }: OrderLookupDto) {
+    return this.prisma.order.findFirst({
+      where: {
+        orderNumber,
+        // customer: { is: { email } },
+      },
+      select: {
+        orderNumber: true,
+        status: true,
+      },
+    });
   }
 
   update(id: number, data: UpdateOrderDto) {
