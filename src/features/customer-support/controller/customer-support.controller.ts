@@ -6,7 +6,10 @@ import {
   Post,
 } from '@nestjs/common';
 import { CustomerSupportService } from '../service/customer-support.service.js';
-import { CreateHumanEscalationTicketSchema } from '../dto/customer-question.dto.js';
+import {
+  type CreateHumanEscalationTicketDto,
+  CreateHumanEscalationTicketSchema,
+} from '../dto/customer-question.dto.js';
 
 @Controller()
 export class CustomerSupportController {
@@ -20,12 +23,15 @@ export class CustomerSupportController {
   }
 
   @Post('human-escalation-tickets')
-  async createHumanEscalationTicket(@Body() body: unknown) {
-    const parsed = CreateHumanEscalationTicketSchema.safeParse(body);
-    if (!parsed.success) {
-      throw new BadRequestException(parsed.error.issues);
-    }
+  async createHumanEscalationTicket(
+    @Body({ schema: CreateHumanEscalationTicketSchema })
+    body: CreateHumanEscalationTicketDto,
+  ) {
+    // const parsed = CreateHumanEscalationTicketSchema.safeParse(body);
+    // if (!parsed.success) {
+    //   throw new BadRequestException(parsed.error.issues);
+    // }
 
-    return this.customerSupportService.createHumanEscalationTicket(parsed.data);
+    return this.customerSupportService.createHumanEscalationTicket(body);
   }
 }

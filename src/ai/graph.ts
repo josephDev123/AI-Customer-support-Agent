@@ -27,7 +27,9 @@ const checkpointer = new MemorySaver();
 const store = new InMemoryStore();
 
 const defaultErrorHandler = (_state: unknown, error: NodeError) => {
-  console.log(`handled: ${error.error.message}`);
+  console.log(`handled: ${JSON.stringify(error.error.message)}`, {
+    cause: JSON.stringify(error.error.cause),
+  });
   return {
     response: '',
   };

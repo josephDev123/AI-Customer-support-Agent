@@ -92,8 +92,13 @@ export class AuthController {
   @Public()
   @Post('verify')
   @HttpCode(200)
-  async verify(@Body('token') token: string) {
-    const verified = await this.mailVerificationMailer.verify(token);
+  async verify(
+    @Body({ schema: z.object({ token: z.string().min(1) }) })
+    body: {
+      token: string;
+    },
+  ) {
+    const verified = await this.mailVerificationMailer.verify(body.token);
     if (!verified) {
       throw new BadRequestException('Invalid or expired link');
     }
@@ -110,6 +115,7 @@ export class AuthController {
     await this.mailVerificationMailer.send(user);
   }
 
+  @Public()
   @Post('forgot')
   @HttpCode(202)
   forgot(
@@ -122,6 +128,7 @@ export class AuthController {
   }
 
   // Called by the page the link opens, with the token from its URL and the new password.
+  @Public()
   @Post('reset')
   @HttpCode(200)
   async reset(@Body({ schema: resetPasswordSchema }) body: ResetPasswordDto) {

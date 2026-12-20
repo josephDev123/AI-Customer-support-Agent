@@ -35,6 +35,9 @@ export class OrderRepository {
       select: {
         orderNumber: true,
         status: true,
+        customer: true,
+        createdAt: true,
+        updatedAt: true,
       },
     });
   }

@@ -19,34 +19,27 @@ import {
   UpdateOrderSchema,
 } from './dto/order.dto.js';
 import { OrderService } from './order.service.js';
-import { ZodValidationPipe } from '../../shared/validation/zodValidation.js';
+import { Public } from '@nestjs/authentication';
 
 @Controller('orders')
 export class OrderController {
   constructor(private readonly orderService: OrderService) {}
 
+  @Public()
   @Post()
-  async createOrder(
-    @Body(new ZodValidationPipe(CreateOrderSchema)) body: CreateOrderDto,
-  ) {
+  async createOrder(@Body({ schema: CreateOrderSchema }) body: CreateOrderDto) {
     return this.orderService.createOrder(body);
   }
 
   @Get()
-  async listOrders(
-    @Query(new ZodValidationPipe(OrderQuerySchema)) query: OrderQueryDto,
-  ) {
-    // const parsed = OrderQuerySchema.safeParse(query);
-    // if (!parsed.success) {
-    //   throw new BadRequestException(parsed.error.issues);
-    // }
-
+  async listOrders(@Query({ schema: OrderQuerySchema }) query: OrderQueryDto) {
     return this.orderService.listOrders(query);
   }
 
+  @Public()
   @Post('lookup')
   async lookupOrder(
-    @Body(new ZodValidationPipe(OrderLookupSchema)) query: OrderLookupDto,
+    @Body({ schema: OrderLookupSchema }) query: OrderLookupDto,
   ) {
     return this.orderService.lookupOrder(query);
   }
@@ -59,13 +52,8 @@ export class OrderController {
   @Patch(':id')
   async updateOrder(
     @Param('id', ParseIntPipe) id: number,
-    @Body(new ZodValidationPipe(UpdateOrderSchema)) body: UpdateOrderDto,
+    @Body({ schema: UpdateOrderSchema }) body: UpdateOrderDto,
   ) {
-    // const parsed = UpdateOrderSchema.safeParse(body);
-    // if (!parsed.success) {
-    //   throw new BadRequestException(parsed.error.issues);
-    // }
-
     return this.orderService.updateOrder(id, body);
   }
 }

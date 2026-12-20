@@ -1,7 +1,7 @@
 
 
 model Order {
-  id          Int      @id @default(autoincrement())
+  id          Int         @id @default(autoincrement())
   customerId  Int      
 
   orderNumber String      @unique @db.VarChar(100)

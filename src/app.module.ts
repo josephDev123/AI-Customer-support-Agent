@@ -48,7 +48,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
         templates: new FileTemplateEngine({
           dir: join(import.meta.dirname, 'mail/templates'),
         }),
-        from: 'Accounts <accounts@example.com>',
+        from: `Accounts <${process.env.RESEND_FROM_EMAIL}>`,
       }),
     }),
 
@@ -56,11 +56,11 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     OrderModule,
     AuthModule,
     PrismaModule,
-    ObserveModule.forRoot({
-      appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
-      appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
-      serviceId: 'customer-support-agent',
-    }),
+    // ObserveModule.forRoot({
+    //   appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
+    //   appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
+    //   serviceId: 'customer-support-agent',
+    // }),
   ],
 })
 export class AppModule {}

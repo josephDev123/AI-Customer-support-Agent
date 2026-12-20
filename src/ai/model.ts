@@ -1,6 +1,7 @@
 import { initChatModel } from 'langchain';
 
 // let modelPromise: ChatOpenAI | null = null;
+let modelPromise: ReturnType<typeof initChatModel> | null = null;
 
 // export const getSupportModel = () => {
 //   if (!modelPromise) {
@@ -19,6 +20,14 @@ import { initChatModel } from 'langchain';
 // };
 
 export async function getSupportModel() {
-  const model = await initChatModel('google:gemini-3.5-flash-lite');
-  return model;
+  // const model = await initChatModel('google:gemini-3.5-flash-lite');
+  // return model;
+
+  if (!modelPromise) {
+    modelPromise = initChatModel('google:gemini-3.5-flash-lite', {
+      timeout: 30000,
+      maxRetries: 2,
+    });
+  }
+  return modelPromise;
 }
