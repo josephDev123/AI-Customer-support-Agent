@@ -47,7 +47,7 @@ export class AuthController {
     const secure = process.env.NODE_ENV === 'production';
 
     const option = {
-      maxAge: tokens.expiresIn,
+      maxAge: tokens.expiresIn * 1000,
       httpOnly: true,
       secure,
       sameSite: 'lax' as const,

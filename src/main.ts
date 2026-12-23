@@ -11,7 +11,13 @@ async function bootstrap() {
     }),
     instrument: ObserveInstrument,
   });
-  app.enableCors();
+  app.enableCors({
+    origin: [
+      'https://customer-support-agent.josephdev.com.ng',
+      'http://localhost:5173',
+    ],
+    credentials: true,
+  });
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Customer Support Agent API')

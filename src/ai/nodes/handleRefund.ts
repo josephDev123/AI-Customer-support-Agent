@@ -69,6 +69,8 @@ export const handleRefund: GraphNode<SupportStateType> = async (
   // 1. Identify the refund request
   const question = state.customerQuestion;
   const customer_mail = config.configurable?.email;
+  const configs = config.configurable;
+  console.log('configuration:', JSON.stringify(configs, null, 2));
   const JWT_token = config.configurable?.token;
 
   const refundEligibilityPeriodInDays = 2;
@@ -80,7 +82,7 @@ export const handleRefund: GraphNode<SupportStateType> = async (
   // - Payment reference.
   // - Requested refund amount (if partial).
   const customer_detail = extractReference(question);
-  console.log(`extract data :${JSON.stringify(customer_detail)}`);
+  // console.log(`extract data :${JSON.stringify(customer_detail)}`);
 
   if (!customer_detail) {
     interrupt({
@@ -125,7 +127,7 @@ export const handleRefund: GraphNode<SupportStateType> = async (
     }
 
     const result: OrderResponse | null = await response.json();
-    console.log(`result :${JSON.stringify(result)}`);
+    // console.log(`result :${JSON.stringify(result)}`);
 
     // if (!result) {
     //   failedLookup('The requested order could not be found.');

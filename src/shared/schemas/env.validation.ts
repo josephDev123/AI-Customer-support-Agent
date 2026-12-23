@@ -6,13 +6,13 @@ const Env_schema = z.object({
 
   APP_URL: z.url(),
 
-  // AGENT: z.object({
-  //   LANGSMITH_API_KEY: z.string(),
-  //   LANGSMITH_TRACING: z.boolean(),
-  //   LANGSMITH_ENDPOINT: z.string(),
-  //   LANGSMITH_AGENT_ID: z.string(),
-  //   LANGSMITH_AGENT_ENVIRONMENT: z.string(),
-  // }),
+  AGENT: z.object({
+    LANGSMITH_API_KEY: z.string(),
+    // LANGSMITH_TRACING: z.boolean(),
+    // LANGSMITH_ENDPOINT: z.string(),
+    // LANGSMITH_AGENT_ID: z.string(),
+    // LANGSMITH_AGENT_ENVIRONMENT: z.string(),
+  }),
 
   // HF_API_KEY: z.string(),
   PINECONE_API_KEY: z.string(),
@@ -55,13 +55,13 @@ export function Env_validation(config: Record<string, unknown>) {
     LANGGRAPH_API_URL: config.LANGGRAPH_API_URL,
     HUMAN_ESCALATION_SERVICE_URL: config.HUMAN_ESCALATION_SERVICE_URL,
 
-    // AGENT: {
-    //   LANGSMITH_API_KEY: config.LANGSMITH_API_KEY,
-    //   LANGSMITH_TRACING: Boolean(config.LANGSMITH_TRACING),
-    //   LANGSMITH_ENDPOINT: config.LANGSMITH_ENDPOINT,
-    //   LANGSMITH_AGENT_ID: config.LANGSMITH_AGENT_ID,
-    //   LANGSMITH_AGENT_ENVIRONMENT: config.LANGSMITH_AGENT_ENVIRONMENT,
-    // },
+    AGENT: {
+      LANGSMITH_API_KEY: config.LANGSMITH_API_KEY,
+      // LANGSMITH_TRACING: Boolean(config.LANGSMITH_TRACING),
+      // LANGSMITH_ENDPOINT: config.LANGSMITH_ENDPOINT,
+      // LANGSMITH_AGENT_ID: config.LANGSMITH_AGENT_ID,
+      // LANGSMITH_AGENT_ENVIRONMENT: config.LANGSMITH_AGENT_ENVIRONMENT,
+    },
 
     RESEND: {
       RESEND_API_KEY: config.RESEND_API_KEY,

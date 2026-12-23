@@ -29,8 +29,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthenticationModule.forRoot({
       accessToken: {
         key: process.env.JWT_SECRET!,
-        issuer: 'https://api.example.com',
-        audience: 'mobile-app',
+        issuer: process.env.JWT_ISSUER!,
+        audience: process.env.JWT_AUDIENCE!,
         ttl: '15m',
       },
       emailVerification: { url: `${process.env.APP_URL}/verify-email` },

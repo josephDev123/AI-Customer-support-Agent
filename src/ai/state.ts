@@ -67,21 +67,10 @@ export type IRuntimeSchema = z.infer<typeof RuntimeSchema>;
 
 // ('the laptop model is Hp, it was purchased on 10-09-2026 and the issue with the laptop is, it is not booting. the order number is 0000055');
 
-// "http": {
-//     "cors": {
-//       "allow_origins": [
-//         "https://customer-support-agent.josephdev.com.ng",
-//         "http://localhost:5173"
-//       ],
-//       "allow_methods": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-//       "allow_headers": [
+// "allow_headers": [
 //         "Authorization",
 //         "Content-Type",
 //         "X-Api-Key",
-//         "Last-Event-ID"
+//         "Last-Event-ID",
+//         "X-Auth-Scheme"
 //       ],
-//       "allow_credentials": false,
-//       "expose_headers": ["Content-Location", "X-Pagination-Total"],
-//       "max_age": 600
-//     }
-//   }

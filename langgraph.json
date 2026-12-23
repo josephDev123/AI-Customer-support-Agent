@@ -4,5 +4,26 @@
   "graphs": {
     "agent": "./src/ai/graph.ts:supportGraph"
   },
-  "env": ".env"
+  "env": ".env",
+  "http": {
+    "configurable_headers": {
+      "includes": ["cookie"]
+    },
+
+    "logging_headers": {
+      "excludes": ["cookie"]
+    },
+    "cors": {
+      "allow_origins": [
+        "https://customer-support-agent.josephdev.com.ng",
+        "http://localhost:5173",
+        "https://smith.langchain.com"
+      ],
+      "allow_methods": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+
+      "allow_credentials": true,
+      "expose_headers": ["Content-Location", "X-Pagination-Total"],
+      "max_age": 600
+    }
+  }
 }
