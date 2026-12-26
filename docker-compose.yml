@@ -41,8 +41,19 @@ services:
       LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:?LANGSMITH_API_KEY must be set}
       PINECONE_API_KEY: ${PINECONE_API_KEY:?PINECONE_API_KEY must be set}
       PINECONE_HOST: ${PINECONE_HOST:?PINECONE_HOST must be set}
+
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:?GOOGLE_API_KEY must be set}
+
       LANGGRAPH_API_URL: http://langgraph:2024
+
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_TTL: ${JWT_TTL}
+      JWT_ISSUER: ${JWT_ISSUER}
+      JWT_AUDIENCE: ${JWT_AUDIENCE}
+      APP_URL: ${APP_URL}
+
+      RESEND_API_KEY: ${RESEND_API_KEY}
+      RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL}
     ports:
       - '127.0.0.1:${PORT:-8000}:8000'
     depends_on:

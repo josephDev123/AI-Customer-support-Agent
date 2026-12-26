@@ -7,6 +7,7 @@ import { AuthRepository } from './auth.repository.js';
 import { EmailVerificationMailer } from '../verifyEmail/emailverification.mailer.js';
 import { JwtAuth } from '../JWTProvider/jwtAuth.service.js';
 import { PasswordResetMailer } from '../password-reset-provider/password-reset-mailer.js';
+import { PrismaAuthenticationStore } from './auth.store.js';
 
 @Module({
   imports: [UserModule],
@@ -18,6 +19,7 @@ import { PasswordResetMailer } from '../password-reset-provider/password-reset-m
     EmailVerificationMailer,
     JwtAuth,
     PasswordResetMailer,
+    PrismaAuthenticationStore,
   ],
 })
 export class AuthModule {}

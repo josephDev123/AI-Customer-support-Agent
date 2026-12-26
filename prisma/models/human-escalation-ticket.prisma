@@ -23,7 +23,6 @@ model HumanEscalationTicket {
   updatedAt           DateTime         @updatedAt
 
   @@unique([customerEmail, customerQuestion])
-
   @@index([status])
   @@index([customerEmail])
 }

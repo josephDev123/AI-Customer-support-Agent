@@ -1,0 +1,99 @@
+enum MfaState {
+  pending
+  verified
+}
+
+enum EmailTokenPurpose {
+  password_reset     @map("password-reset")
+  email_verification @map("email-verification")
+}
+
+model Session {
+  id           String    @id
+  userId       String
+  createdAt    DateTime  @db.Timestamptz(3)
+  expiresAt    DateTime  @db.Timestamptz(3)
+  lastActiveAt DateTime  @db.Timestamptz(3)
+  mfa          MfaState?
+  metadata     Json?
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model RefreshToken {
+  id              String    @id
+  familyId        String
+  userId          String
+  createdAt       DateTime  @db.Timestamptz(3)
+  expiresAt       DateTime  @db.Timestamptz(3)
+  familyExpiresAt DateTime  @db.Timestamptz(3)
+  usedAt          DateTime? @db.Timestamptz(3)
+  claims          Json?
+  revoked         Boolean   @default(false)
+
+  @@index([familyId, revoked])
+  @@index([userId])
+  @@index([familyExpiresAt])
+}
+
+model MfaAuthenticator {
+  userId        String  @id
+  secret        String
+  confirmed     Boolean
+  pendingSecret String?
+  lastUsedStep  Int?
+}
+
+model MfaRecoveryCode {
+  userId   String
+  codeHash String
+
+  @@id([userId, codeHash])
+}
+
+model MfaFailure {
+  id       Int      @id @default(autoincrement())
+  userId   String
+  failedAt DateTime @db.Timestamptz(3)
+
+  @@index([userId, failedAt])
+  @@index([failedAt])
+}
+
+model MagicLink {
+  id         String   @id
+  email      String
+  createdAt  DateTime @db.Timestamptz(3)
+  expiresAt  DateTime @db.Timestamptz(3)
+  redirectTo String?
+
+  @@index([expiresAt])
+}
+
+model OidcLogin {
+  state         String   @id
+  provider      String
+  nonce         String?
+  codeVerifier  String
+  redirectTo    String?
+  createdAt     DateTime @db.Timestamptz(3)
+  expiresAt     DateTime @db.Timestamptz(3)
+  linkUserId    String?
+  linkSessionId String?
+
+  @@index([expiresAt])
+}
+
+model EmailToken {
+  id          String            @id
+  purpose     EmailTokenPurpose
+  userId      String
+  email       String
+  fingerprint String?
+  createdAt   DateTime          @db.Timestamptz(3)
+  expiresAt   DateTime          @db.Timestamptz(3)
+
+  @@index([userId, purpose])
+  @@index([expiresAt])
+}
